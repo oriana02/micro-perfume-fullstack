@@ -20,8 +20,8 @@ public class PerfumeService {
     }
 
     //buscar por Id
-    public Perfume obtenerPorId(Long id) {
-        return perfumeRepository.findById(id).orElse(null);
+    public Perfume obtenerPorId(Long perfumeId) {
+        return perfumeRepository.findById(perfumeId).orElse(null);
     }
 
     //crear perfume
@@ -30,8 +30,8 @@ public class PerfumeService {
     }
 
     //actualizar perfume
-    public Perfume actualizarPerfume(Long id, Perfume perfumeActualizado) {
-        return perfumeRepository.findById(id).map(perfume -> {
+    public Perfume actualizarPerfume(Long perfumeId, Perfume perfumeActualizado) {
+        return perfumeRepository.findById(perfumeId).map(perfume -> {
             perfume.setNombre(perfumeActualizado.getNombre());
             perfume.setMarca(perfumeActualizado.getMarca());
             perfume.setPrecio(perfumeActualizado.getPrecio());
@@ -47,11 +47,11 @@ public class PerfumeService {
     }
 
     //eliminar perfume por id
-    public void eliminarPerfume(Long id) {
-        if (!perfumeRepository.existsById(id)) {
-            throw new RuntimeException("Perfume no encontrado con ese id" + id);
+    public void eliminarPerfume(Long perfumeId) {
+        if (!perfumeRepository.existsById(perfumeId)) {
+            throw new RuntimeException("Perfume no encontrado con ese id" + perfumeId);
         }
-        perfumeRepository.deleteById(id);
+        perfumeRepository.deleteById(perfumeId);
     }
 
     // Buscar por marca

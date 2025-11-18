@@ -10,17 +10,16 @@ import com.micro.perfume.model.Perfume;
 @Repository
 public interface PerfumeRepository extends JpaRepository<Perfume, Long> {
 
-    //colocar metodos personalizados si es necesario
     List<Perfume> findByMarca(String marca);
 
     //buscar por nombre
     Perfume findByNombre(String nombre);
 
     //verificar existencia por id
-    boolean existsById(Long id);
+    boolean existsById(Long perfumeId);
 
     //eliminar por id
-    void deleteById(Long id);
+    void deleteById(Long perfumeId);
 
     //buscar por genero
     List<Perfume> findByGenero(String genero);

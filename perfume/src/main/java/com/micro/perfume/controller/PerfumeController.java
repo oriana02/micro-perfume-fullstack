@@ -31,10 +31,10 @@ public class PerfumeController {
         return perfumeService.obtenerTodos();
     }
 
-    @GetMapping("/{id}")
+    @GetMapping("/{perfumeId}")
     @Operation(summary = "Obtener un perfume por ID")
-    public ResponseEntity<Perfume> obtenerPorId(@PathVariable Long id) {
-        Perfume perfume = perfumeService.obtenerPorId(id);
+    public ResponseEntity<Perfume> obtenerPorId(@PathVariable Long perfumeId) {
+        Perfume perfume = perfumeService.obtenerPorId(perfumeId);
         return perfume != null ? ResponseEntity.ok(perfume) : ResponseEntity.notFound().build();
     }
 
@@ -44,20 +44,20 @@ public class PerfumeController {
         return perfumeService.crearPerfume(perfume);
     }
 
-    @PutMapping("/{id}")
+    @PutMapping("/{perfumeId}")
     @Operation(summary = "Actualizar un perfume existente")
     public ResponseEntity<Perfume> actualizar(
-            @PathVariable Long id,
+            @PathVariable Long perfumeId,
             @RequestBody Perfume perfume) {
 
-        Perfume actualizado = perfumeService.actualizarPerfume(id, perfume);
+        Perfume actualizado = perfumeService.actualizarPerfume(perfumeId, perfume);
         return actualizado != null ? ResponseEntity.ok(actualizado) : ResponseEntity.notFound().build();
     }
 
-    @DeleteMapping("/{id}")
+    @DeleteMapping("/{perfumeId}")
     @Operation(summary = "Eliminar un perfume por ID")
-    public ResponseEntity<Void> eliminar(@PathVariable Long id) {
-        perfumeService.eliminarPerfume(id);
+    public ResponseEntity<Void> eliminar(@PathVariable Long perfumeId) {
+        perfumeService.eliminarPerfume(perfumeId);
         return ResponseEntity.noContent().build();
     }
 

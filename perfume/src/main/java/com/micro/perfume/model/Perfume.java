@@ -21,7 +21,8 @@ public class Perfume {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-
+    private Long perfumeId;
+    
     private String nombre;
     private String marca;
     private Integer precio;
