@@ -16,6 +16,7 @@ import org.springframework.web.bind.annotation.RestController;
 import io.swagger.v3.oas.annotations.Operation;
 import com.micro.perfume.model.Perfume;
 import com.micro.perfume.service.PerfumeService;
+import com.micro.perfume.model.dto.PerfumeCrearDTO;
 
 @RestController
 @RequestMapping("/api/perfumes")
@@ -31,33 +32,33 @@ public class PerfumeController {
         return perfumeService.obtenerTodos();
     }
 
-    @GetMapping("/{perfumeId}")
+    @GetMapping("/{productoId}")
     @Operation(summary = "Obtener un perfume por ID")
-    public ResponseEntity<Perfume> obtenerPorId(@PathVariable Long perfumeId) {
-        Perfume perfume = perfumeService.obtenerPorId(perfumeId);
+    public ResponseEntity<Perfume> obtenerPorId(@PathVariable Long productoId) {
+        Perfume perfume = perfumeService.obtenerPorId(productoId);
         return perfume != null ? ResponseEntity.ok(perfume) : ResponseEntity.notFound().build();
     }
 
     @PostMapping
     @Operation(summary = "Crear un nuevo perfume")
-    public Perfume crearPerfume(@RequestBody Perfume perfume) {
-        return perfumeService.crearPerfume(perfume);
+    public Perfume crearPerfume(@RequestBody PerfumeCrearDTO dto) {
+        return perfumeService.crearPerfume(dto);
     }
 
-    @PutMapping("/{perfumeId}")
+    @PutMapping("/{productoId}")
     @Operation(summary = "Actualizar un perfume existente")
     public ResponseEntity<Perfume> actualizar(
-            @PathVariable Long perfumeId,
+            @PathVariable Long productoId,
             @RequestBody Perfume perfume) {
 
-        Perfume actualizado = perfumeService.actualizarPerfume(perfumeId, perfume);
+        Perfume actualizado = perfumeService.actualizarPerfume(productoId, perfume);
         return actualizado != null ? ResponseEntity.ok(actualizado) : ResponseEntity.notFound().build();
     }
 
-    @DeleteMapping("/{perfumeId}")
+    @DeleteMapping("/{productoId}")
     @Operation(summary = "Eliminar un perfume por ID")
-    public ResponseEntity<Void> eliminar(@PathVariable Long perfumeId) {
-        perfumeService.eliminarPerfume(perfumeId);
+    public ResponseEntity<Void> eliminar(@PathVariable Long productoId) {
+        perfumeService.eliminarPerfume(productoId);
         return ResponseEntity.noContent().build();
     }
 

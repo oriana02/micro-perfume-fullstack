@@ -15,12 +15,6 @@ public interface PerfumeRepository extends JpaRepository<Perfume, Long> {
     //buscar por nombre
     Perfume findByNombre(String nombre);
 
-    //verificar existencia por id
-    boolean existsById(Long perfumeId);
-
-    //eliminar por id
-    void deleteById(Long perfumeId);
-
     //buscar por genero
     List<Perfume> findByGenero(String genero);
 

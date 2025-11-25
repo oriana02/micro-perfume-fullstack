@@ -3,6 +3,8 @@ package com.micro.perfume.service;
 import java.util.List;
 import org.springframework.stereotype.Service;
 import com.micro.perfume.model.Perfume;
+import com.micro.perfume.model.dto.PerfumeCrearDTO;
+import com.micro.perfume.model.dto.perfumeCrearDTO;
 import com.micro.perfume.repository.PerfumeRepository;
 
 @Service
@@ -20,18 +22,32 @@ public class PerfumeService {
     }
 
     //buscar por Id
-    public Perfume obtenerPorId(Long perfumeId) {
-        return perfumeRepository.findById(perfumeId).orElse(null);
+    public Perfume obtenerPorId(Long productoId) {
+        return perfumeRepository.findById(productoId).orElse(null);
     }
 
     //crear perfume
-    public Perfume crearPerfume(Perfume perfume) {
+    public Perfume crearPerfume(PerfumeCrearDTO dto) {
+        Perfume perfume = new Perfume();
+        perfume.setProductoId(null);
+
+        perfume.setNombre(dto.getNombre());
+        perfume.setMarca(dto.getMarca());
+        perfume.setPrecio(dto.getPrecio());
+        perfume.setImagen(dto.getImagen());
+        perfume.setGenero(dto.getGenero());
+        perfume.setNotas(dto.getNotas());
+        perfume.setDescripcion(dto.getDescripcion());
+        perfume.setMasVendido(dto.isMasVendido());
+        perfume.setNuevo(dto.isNuevo());
+        perfume.setOferta(dto.isOferta());
+        
         return perfumeRepository.save(perfume);
     }
 
     //actualizar perfume
-    public Perfume actualizarPerfume(Long perfumeId, Perfume perfumeActualizado) {
-        return perfumeRepository.findById(perfumeId).map(perfume -> {
+    public Perfume actualizarPerfume(Long productoId, Perfume perfumeActualizado) {
+        return perfumeRepository.findById(productoId).map(perfume -> {
             perfume.setNombre(perfumeActualizado.getNombre());
             perfume.setMarca(perfumeActualizado.getMarca());
             perfume.setPrecio(perfumeActualizado.getPrecio());
@@ -47,11 +63,11 @@ public class PerfumeService {
     }
 
     //eliminar perfume por id
-    public void eliminarPerfume(Long perfumeId) {
-        if (!perfumeRepository.existsById(perfumeId)) {
-            throw new RuntimeException("Perfume no encontrado con ese id" + perfumeId);
+    public void eliminarPerfume(Long productoId) {
+        if (!perfumeRepository.existsById(productoId)) {
+            throw new RuntimeException("Perfume no encontrado con ese id" + productoId);
         }
-        perfumeRepository.deleteById(perfumeId);
+        perfumeRepository.deleteById(productoId);
     }
 
     // Buscar por marca

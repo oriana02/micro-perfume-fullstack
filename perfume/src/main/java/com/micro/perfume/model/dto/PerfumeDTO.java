@@ -9,7 +9,7 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 public class PerfumeDTO {
 
-    private Long perfumeId;
+    private Long productoId;
     private String nombre;
     private String marca;
     private Integer precio;
